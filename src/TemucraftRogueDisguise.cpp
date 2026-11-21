@@ -16,7 +16,7 @@
  *   to them and trade with them.
  * - The disguise is fragile: it falls off when you deal or take damage, enter combat or cast a hostile spell (Pick
  *   Pocket excepted), die, or log out.
- * - `.disguise list | <name> | off`, or the Disguise button that the Temucraft interface shows rogues next to the
+ * - `.temucraft disguise list | <name> | off`, or the Disguise button that the Temucraft interface shows rogues next to the
  *   minimap (addon messages, prefix TRD).
  * Text comes from module_string (module "mod-temucraft-rogue-disguise"), with English built in as a fallback.
  */
@@ -148,7 +148,7 @@ namespace
         }
         known[player->GetGUID().GetCounter()].insert(d.id);
         CharacterDatabase.Execute("REPLACE INTO mod_temucraft_disguise_known (owner, disguise) VALUES ({}, {})", player->GetGUID().GetCounter(), d.id);
-        h.PSendSysMessage(Text(player, S_LEARNED, "|cff66ccffDisguise:|r you learned {}. Use .disguise or the Disguise button by the minimap."), d.name);
+        h.PSendSysMessage(Text(player, S_LEARNED, "|cff66ccffDisguise:|r you learned {}. Use .temucraft disguise or the Disguise button by the minimap."), d.name);
         SendList(player);
     }
 
@@ -355,7 +355,7 @@ namespace
         temucraft_disguise_commands() : CommandScript("temucraft_disguise_commands") { }
         ChatCommandTable GetCommands() const override
         {
-            static ChatCommandTable root = { { "disguise", Handle, SEC_PLAYER, Console::No } };
+            static ChatCommandTable root = { { "temucraft disguise", Handle, 103150, Console::No } };
             return root;
         }
         static bool Handle(ChatHandler* handler, Optional<Tail> arg)
@@ -367,7 +367,7 @@ namespace
             std::string what = arg ? std::string(*arg) : "list";
             if (what == "list")
             {
-                handler->SendSysMessage(Text(handler, S_LIST_HEAD, "Disguises (.disguise <name>, .disguise off):"));
+                handler->SendSysMessage(Text(handler, S_LIST_HEAD, "Disguises (.temucraft disguise <name>, .temucraft disguise off):"));
                 bool any = false;
                 for (auto const& [id, d] : disguises)
                     if (Knows(p, id))
@@ -381,7 +381,7 @@ namespace
             }
             if (what == "off") { TakeOff(p, false); return true; }
             if (Disguise const* d = Find(what)) Wear(p, *d);
-            else handler->SendSysMessage(Text(handler, S_USAGE, "Usage: .disguise list | <name> | off"));
+            else handler->SendSysMessage(Text(handler, S_USAGE, "Usage: .temucraft disguise list | <name> | off"));
             return true;
         }
     };

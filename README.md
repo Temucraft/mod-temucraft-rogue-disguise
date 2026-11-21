@@ -20,13 +20,13 @@ away.
 | Southsea Pirate | 40 | 8 g | 2 Mageweave Cloth | One-Eye Sully | Tanaris, Lost Rigger Cove |
 | Dark Iron Dwarf | 45 | 12 g | 3 Mageweave Cloth | Brakka Soot | Searing Gorge |
 
-- **Wearing**: `.disguise <name>` or the **Disguise** button next to the minimap (built into the Temucraft interface
+- **Wearing**: `.temucraft disguise <name>` or the **Disguise** button next to the minimap (built into the Temucraft interface
   by [mod-temucraft-client-version](https://github.com/Temucraft/mod-temucraft-client-version); `/disguise` opens the same menu). You take the look of that group; its members
   (same faction, or a name starting with the group's name) take you for one of their own: they don't attack, you can
   talk to them and trade. The peasant fools the Alliance's people, the peon the Horde's (guards too, unless
   `FoolsGuards = 0`). Bosses are never fooled.
 - **Breaking**: dealing or taking damage, entering combat, casting a hostile spell (Pick Pocket is fine), dying and
-  logging out end it; a new one can be put on after `Cooldown` seconds. `.disguise off` takes it off.
+  logging out end it; a new one can be put on after `Cooldown` seconds. `.temucraft disguise off` takes it off.
 
 ## Data
 
