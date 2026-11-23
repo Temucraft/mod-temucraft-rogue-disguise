@@ -20,6 +20,7 @@
  *   minimap (addon messages, prefix TRD).
  * Text comes from module_string (module "mod-temucraft-rogue-disguise"), with English built in as a fallback.
  */
+#include "TemucraftLocked.h"
 #include "Chat.h"
 #include "ChatCommand.h"
 #include "CommandScript.h"
@@ -76,9 +77,9 @@ namespace
     struct Settings { bool enable = true; uint32 cooldown = 10; bool fooledGuards = true; } cfg;
 
     std::map<uint32, Disguise> disguises;
-    std::unordered_map<ObjectGuid::LowType, std::set<uint32>> known;      // by player
-    std::unordered_map<ObjectGuid::LowType, uint32> worn;                  // player -> disguise
-    std::unordered_map<ObjectGuid::LowType, uint32> brokenAt;              // player -> time the last one fell off
+    Temucraft::LockedMap<ObjectGuid::LowType, std::set<uint32>> known;      // by player
+    Temucraft::LockedMap<ObjectGuid::LowType, uint32> worn;                  // player -> disguise
+    Temucraft::LockedMap<ObjectGuid::LowType, uint32> brokenAt;              // player -> time the last one fell off
 
     template<typename T>
     char const* Text(T who, uint32 id, char const* fallback) { return TemucraftModuleText(MODULE, who, id, fallback); }
